@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>$BABYFOLIO — Building Mallori's Crypto Portfolio Before She's Born</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Bebas+Neue&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/babyfolio-ai.css">
+<style>
+  /* ===== DESIGN SYSTEM ===== */
+  :root {
+    /* Colors */
+    --bg: #0B0F1A;
+    --bg-elevated: #0F1322;
+    --card: #111827;
+    --card-hover: #1A2236;
+    --card-border: rgba(255,255,255,0.06);
+    --card-border-hover: rgba(61,220,151,0.25);
+    --primary: #3DDC97;
+    --primary-dim: rgba(61,220,151,0.15);
+    --primary-glow: rgba(61,220,151,0.3);
+    --secondary: #F4C542;
+    --secondary-dim: rgba(244,197,66,0.15);
+    --text: #E6EAF2;
+    --text-secondary: rgba(230,234,242,0.6);
+    --text-muted: rgba(230,234,242,0.35);
+    --positive: #3DDC97;
+    --negative: #EF4444;
+    --warning: #F4C542;
+    /* Spacing */
+    --sp-1: 8px;
+    --sp-2: 16px;
+    --sp-3: 24px;
+    --sp-4: 32px;
+    --sp-6: 48px;
+    --sp-8: 64px;
+    /* Typography */
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-serif: 'Instrument Serif', serif;
+    /* Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Subtle noise overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--sp-2) var(--sp-4);
+    background: rgba(11, 15, 26, 0.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    letter-spacing: 0.05em;
+    color: var(--text);
+  }
+  .nav-logo span { color: var(--primary); }
+
+  .nav-links {
+    display: flex;
+    gap: var(--sp-3);
+    list-style: none;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-cta {
+    background: var(--primary) !important;
+    color: var(--bg) !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    transition: all 0.2s !important;
+  }
+  .nav-cta:hover {
+    background: #2fcb86 !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px var(--primary-glow);
+  }
+
+  /* Mobile menu toggle */
+  .nav-menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text);
+    cursor: pointer;
+    padding: var(--sp-1);
+  }
+  .nav-menu-toggle svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(var(--sp-8) + 60px) var(--sp-4) var(--sp-8);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-circle {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(61,220,151,0.08) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: heroPulse 5s ease-in-out infinite;
+  }
+
+  @keyframes heroPulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.6; }
+  }
+
+  .hero-content {
+    text-align: center;
+    max-width: 900px;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: var(--sp-3);
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 14vw, 12rem);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    margin-bottom: var(--sp-3);
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-title .highlight {
+    color: var(--primary);
+    font-family: var(--font-serif);
+    font-style: italic;
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    max-width: 520px;
+    margin: 0 auto var(--sp-4);
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: var(--sp-2);
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: var(--bg);
+    padding: 0.8rem 2rem;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover {
+    background: #2fcb86;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--primary-glow);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    padding: 0.8rem 2rem;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1.5px solid var(--card-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+  .btn-secondary:hover {
+    background: var(--card);
+    border-color: var(--primary-dim);
+    transform: translateY(-2px);
+  }
+
+  /* ===== TICKER BAR ===== */
+  .ticker-bar {
+    background: var(--card);
+    color: var(--primary);
+    padding: var(--sp-1) 0;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    overflow: hidden;
+    white-space: nowrap;
+    border-top: 1px solid var(--card-border);
+    border-bottom: 1px solid var(--card-border);
+  }
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 20s linear infinite;
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ===== DASHBOARD CONTAINER ===== */
+  .dashboard {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: var(--sp-8) var(--sp-4);
+  }
+
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-3);
+  }
+
+  .dashboard-grid--full {
+    grid-template-columns: 1fr;
+  }
+
+  /* ===== CARD BASE ===== */
+  .dash-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-lg);
+    padding: var(--sp-4);
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .dash-card:hover {
+    border-color: var(--card-border-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
+
+  .dash-card--wide { grid-column: 1 / -1; }
+
+  .dash-card__label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: var(--sp-1);
+  }
+
+  .dash-card__title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1;
+    color: var(--text);
+    margin-bottom: var(--sp-2);
+  }
+  .dash-card__title span { color: var(--primary); }
+
+  .dash-card__desc {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 600px;
+    margin-bottom: var(--sp-3);
+  }
+
+  /* ===== BABY TRACKER CARD ===== */
+  .baby-tracker-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-4);
+    align-items: center;
+  }
+
+  .baby-tracker-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+  }
+
+  .baby-age-display {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 6vw, 4.5rem);
+    line-height: 1;
+    color: var(--text);
+  }
+  .baby-age-display .age-highlight { color: var(--primary); }
+
+  .baby-tracker-meta {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  .baby-progress-ring {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+  .baby-progress-ring svg {
+    width: 220px;
+    height: 220px;
+    transform: rotate(-90deg);
+  }
+  .baby-progress-ring .ring-bg {
+    fill: none;
+    stroke: rgba(255,255,255,0.06);
+    stroke-width: 8;
+  }
+  .baby-progress-ring .ring-fill {
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 8;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1s ease;
+  }
+
+  .ring-center-text {
+    position: absolute;
+    text-align: center;
+  }
+  .ring-center-text .ring-pct {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    color: var(--text);
+    display: block;
+    line-height: 1;
+  }
+  .ring-center-text .ring-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .due-date-badge {
+    display: inline-block;
+    background: var(--bg);
+    padding: var(--sp-1) var(--sp-2);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+
+  .trimester-indicator {
+    display: flex;
+    gap: var(--sp-1);
+    margin-top: var(--sp-1);
+  }
+  .trimester-block {
+    flex: 1;
+    height: 6px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .trimester-block .trimester-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 3px;
+    width: 0%;
+    transition: width 1s ease;
+  }
+  .trimester-labels {
+    display: flex;
+    gap: var(--sp-1);
+    margin-top: 4px;
+  }
+  .trimester-labels span {
+    flex: 1;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  /* ===== PORTFOLIO / WALLET CARD ===== */
+  .wallet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--sp-2);
+    margin-top: var(--sp-3);
+  }
+
+  .wallet-card {
+    background: var(--bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    padding: var(--sp-3);
+    transition: border-color 0.3s, transform 0.2s;
+  }
+  .wallet-card:hover {
+    border-color: var(--card-border-hover);
+    transform: translateY(-2px);
+  }
+
+  .wallet-card .coin-symbol {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    color: var(--secondary);
+    line-height: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .wallet-card .coin-name {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: var(--sp-2);
+  }
+  .wallet-card .coin-value {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .wallet-card .coin-price {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .wallet-card .coin-change {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--positive);
+  }
+  .wallet-card .coin-change.negative { color: var(--negative); }
+
+  /* Skeleton loading for wallet cards */
+  .wallet-card .coin-price.loading,
+  .wallet-card .coin-change.loading {
+    background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 75%);
+    background-size: 200% 100%;
+    animation: skeletonShimmer 1.5s ease-in-out infinite;
+    border-radius: 4px;
+    color: transparent !important;
+    min-width: 80px;
+    min-height: 16px;
+    display: inline-block;
+  }
+  @keyframes skeletonShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  .live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--primary);
+    border: 1px solid var(--primary-dim);
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-left: var(--sp-1);
+    vertical-align: middle;
+  }
+  .live-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--primary);
+    animation: livePulse 2s ease-in-out infinite;
+  }
+  @keyframes livePulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 6px var(--primary-glow); }
+    50% { opacity: 0.3; box-shadow: none; }
+  }
+
+  .wallet-total {
+    margin-top: var(--sp-3);
+    border-top: 1px solid var(--card-border);
+    padding-top: var(--sp-3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+  }
+  .wallet-total-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .wallet-total-value {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    color: var(--secondary);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-1);
+  }
+
+  /* Wallet Goals */
+  .wallet-goals {
+    margin-top: var(--sp-4);
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--card-border);
+  }
+  .wallet-goals-title {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--secondary);
+    margin-bottom: var(--sp-3);
+  }
+  .goal-item { margin-bottom: var(--sp-3); }
+  .goal-item:last-child { margin-bottom: 0; }
+  .goal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: var(--sp-1);
+  }
+  .goal-target {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--text);
+  }
+  .goal-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-left: var(--sp-1);
+  }
+  .goal-pct {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--secondary);
+  }
+  .goal-bar {
+    width: 100%;
+    height: 6px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .goal-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--secondary), #F9D56E);
+    border-radius: 3px;
+    transition: width 1s ease;
+  }
+
+  /* ===== MISSION SECTION ===== */
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: var(--sp-1);
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1;
+    margin-bottom: var(--sp-2);
+    color: var(--text);
+  }
+
+  .mission-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-3);
+    margin-top: var(--sp-4);
+  }
+  .mission-card {
+    background: var(--bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-lg);
+    padding: var(--sp-4);
+    transition: border-color 0.3s, transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .mission-card:hover {
+    border-color: var(--card-border-hover);
+    transform: translateY(-3px);
+  }
+  .mission-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .mission-card.baby::before { background: var(--primary); }
+  .mission-card.community::before { background: var(--secondary); }
+
+  .mission-pct {
+    font-family: var(--font-display);
+    font-size: 5rem;
+    line-height: 1;
+    margin-bottom: var(--sp-1);
+  }
+  .mission-card.baby .mission-pct { color: var(--primary); }
+  .mission-card.community .mission-pct { color: var(--secondary); }
+
+  .mission-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--sp-2);
+    color: var(--text);
+  }
+  .mission-card p {
+    font-size: 0.875rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+  }
+  .mission-card ul {
+    margin-top: var(--sp-2);
+    padding-left: 0;
+    list-style: none;
+  }
+  .mission-card ul li {
+    font-size: 0.825rem;
+    color: var(--text-secondary);
+    padding: 4px 0 4px var(--sp-3);
+    position: relative;
+  }
+  .mission-card ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+  }
+
+  /* ===== ORIGIN STORY ===== */
+  .origin-story-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+  }
+  .origin-story-body p {
+    font-size: 0.925rem;
+    color: var(--text-secondary);
+    line-height: 1.85;
+  }
+  .origin-story-body p.story-emphasis {
+    color: var(--text);
+    font-weight: 500;
+    font-size: 1rem;
+  }
+  .origin-story-body p.story-highlight {
+    color: var(--primary);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    padding: var(--sp-3) 0;
+    border-top: 1px solid var(--card-border);
+    border-bottom: 1px solid var(--card-border);
+  }
+  .story-timeline {
+    display: flex;
+    gap: var(--sp-2);
+    flex-wrap: wrap;
+    margin-top: var(--sp-1);
+  }
+  .story-timeline-marker {
+    background: var(--bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-sm);
+    padding: var(--sp-1) var(--sp-2);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .story-timeline-marker span {
+    color: var(--primary);
+  }
+
+  /* ===== TOKENOMICS ===== */
+  .token-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--sp-2);
+    margin-top: var(--sp-4);
+  }
+  .token-card {
+    background: var(--bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    padding: var(--sp-3);
+    text-align: center;
+    transition: border-color 0.3s, transform 0.2s;
+  }
+  .token-card:hover {
+    border-color: var(--card-border-hover);
+    transform: translateY(-2px);
+  }
+  .token-card .t-value {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    color: var(--text);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .token-card .t-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* ===== ROADMAP ===== */
+  .roadmap-list {
+    margin-top: var(--sp-4);
+    position: relative;
+  }
+  .roadmap-list::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--primary), transparent);
+    border-radius: 1px;
+  }
+  .roadmap-item {
+    padding: 0 0 var(--sp-4) var(--sp-4);
+    position: relative;
+    opacity: 0.4;
+    transition: opacity 0.3s;
+  }
+  .roadmap-item.active { opacity: 1; }
+  .roadmap-item:hover { opacity: 1; }
+  .roadmap-item::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--primary);
+    transition: all 0.3s;
+  }
+  .roadmap-item.active::before {
+    background: var(--primary);
+    box-shadow: 0 0 12px var(--primary-glow);
+  }
+  .roadmap-phase {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: var(--sp-1);
+  }
+  .roadmap-title {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    margin-bottom: var(--sp-1);
+    color: var(--text);
+  }
+  .roadmap-desc {
+    font-size: 0.875rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    max-width: 500px;
+  }
+
+  /* ===== STEPS / HOW TO BUY ===== */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--sp-3);
+    margin-top: var(--sp-4);
+  }
+  .step-card {
+    position: relative;
+    background: var(--bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    padding: var(--sp-3);
+    transition: border-color 0.3s, transform 0.2s;
+  }
+  .step-card:hover {
+    border-color: var(--card-border-hover);
+    transform: translateY(-2px);
+  }
+  .step-num {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    color: rgba(61,220,151,0.1);
+    line-height: 1;
+    margin-bottom: -0.5rem;
+  }
+  .step-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    margin-bottom: var(--sp-1);
+    color: var(--text);
+  }
+  .step-desc {
+    font-size: 0.825rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--card);
+    color: var(--text-secondary);
+    padding: var(--sp-6) var(--sp-4);
+    text-align: center;
+    font-size: 0.8rem;
+    border-top: 1px solid var(--card-border);
+  }
+  footer .footer-logo {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    color: var(--text);
+    display: block;
+    margin-bottom: var(--sp-1);
+  }
+  footer .footer-logo span { color: var(--primary); }
+  footer p { margin-top: var(--sp-1); line-height: 1.7; }
+  footer .footer-links {
+    display: flex;
+    gap: var(--sp-3);
+    justify-content: center;
+    margin-top: var(--sp-3);
+    flex-wrap: wrap;
+  }
+  footer .footer-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  footer .footer-links a:hover { color: var(--primary); }
+  footer .disclaimer {
+    max-width: 600px;
+    margin: var(--sp-3) auto 0;
+    font-size: 0.7rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+  }
+
+  /* ===== CONTRACT ADDRESS BOX ===== */
+  .contract-box {
+    margin-top: var(--sp-4);
+    padding: var(--sp-3);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    background: var(--bg);
+    max-width: 600px;
+  }
+  .contract-box-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--secondary);
+    margin-bottom: var(--sp-1);
+  }
+  .contract-box-addr {
+    font-size: 0.875rem;
+    font-family: monospace;
+    color: var(--text-secondary);
+  }
+  .contract-box-note {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: var(--sp-2);
+    line-height: 1.6;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  /* Wide: >1440px */
+  @media (min-width: 1441px) {
+    .dashboard { max-width: 1600px; padding: var(--sp-8) var(--sp-8); }
+  }
+
+  /* Desktop: 1024-1440px — default layout */
+
+  /* Tablet: 640-1024px */
+  @media (max-width: 1024px) {
+    nav { padding: var(--sp-2) var(--sp-3); }
+    .nav-links { gap: var(--sp-2); font-size: 0.7rem; }
+    .dashboard { padding: var(--sp-6) var(--sp-3); }
+    .dashboard-grid { grid-template-columns: 1fr; }
+    .mission-grid { grid-template-columns: 1fr; }
+    .token-grid { grid-template-columns: repeat(2, 1fr); }
+    .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    .baby-tracker-grid { grid-template-columns: 1fr; gap: var(--sp-3); }
+    .baby-progress-ring svg { width: 180px; height: 180px; }
+  }
+
+  /* Mobile: <640px */
+  @media (max-width: 640px) {
+    nav { padding: var(--sp-1) var(--sp-2); }
+    .nav-links { display: none; }
+    .nav-menu-toggle { display: block; }
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      padding: var(--sp-3);
+      gap: var(--sp-2);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .hero { padding: calc(var(--sp-8) + 40px) var(--sp-2) var(--sp-6); }
+    .hero-title { font-size: clamp(3.5rem, 18vw, 6rem); }
+    .hero-sub { font-size: 0.9rem; }
+
+    .dashboard { padding: var(--sp-4) var(--sp-2); }
+    .dashboard-grid { gap: var(--sp-2); }
+    .dash-card { padding: var(--sp-3); border-radius: var(--radius-md); }
+
+    .wallet-grid { grid-template-columns: 1fr; }
+    .mission-grid { grid-template-columns: 1fr; }
+    .token-grid { grid-template-columns: repeat(2, 1fr); }
+    .steps-grid { grid-template-columns: 1fr; }
+    .baby-tracker-grid { grid-template-columns: 1fr; }
+    .baby-progress-ring svg { width: 160px; height: 160px; }
+    .wallet-total { flex-direction: column; align-items: flex-start; }
+    .wallet-total-value { font-size: 2.2rem; }
+  }
+
+  /* ===== WALLET ADDRESS SECTION ===== */
+  .wallet-addr-section { margin-top: var(--sp-2); padding-top: var(--sp-2); border-top: 1px solid var(--card-border); }
+  .wallet-addr-label { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+  .wallet-addr-link { font-size: 0.7rem; font-family: monospace; color: var(--primary); text-decoration: none; word-break: break-all; display: block; line-height: 1.4; }
+
+  /* ===== SKELETON LOADER ===== */
+  .skeleton {
+    background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 75%);
+    background-size: 200% 100%;
+    animation: skeletonShimmer 1.5s ease-in-out infinite;
+    border-radius: var(--radius-sm);
+  }
+  .skeleton-text { height: 14px; margin-bottom: var(--sp-1); border-radius: 4px; }
+  .skeleton-text:last-child { width: 60%; }
+  .skeleton-title { height: 24px; width: 50%; margin-bottom: var(--sp-2); border-radius: 4px; }
+  .skeleton-block { height: 100px; border-radius: var(--radius-sm); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">$<span>BABY</span>FOLIO</div>
+  <button class="nav-menu-toggle" id="nav-menu-toggle" aria-label="Toggle menu">
+    <svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+  </button>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#mission">Mission</a></li>
+    <li><a href="#origin-story">Our Story</a></li>
+    <li><a href="#wallet">Mallori's Wallet</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#buy">How to Buy</a></li>
+    <li><a href="#ai-hub" style="color:var(--primary);">AI Research</a></li>
+    <li><a href="https://x.com/BabyfolioOnSol" target="_blank" rel="noopener noreferrer">X / Twitter</a></li>
+    <li><a href="https://Twitter.com/I/communities/1951849974750208415" target="_blank" rel="noopener noreferrer">Community</a></li>
+    <li><a href="https://t.me/Babyfoliocoin" target="_blank" rel="noopener noreferrer">Telegram</a></li>
+    <li><a href="#" class="nav-cta">Join Waitlist</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-circle"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Solana · pump.fun · Launching Soon</p>
+    <h1 class="hero-title">$<span class="highlight">BABY</span>FOLIO</h1>
+    <p class="hero-sub">The first memecoin building a generational portfolio — for Mallori, the youngest crypto holder still yet to be born. Half of every creator fee goes into blue-chip crypto for her future. Half powers the community. One coin. Two futures.</p>
+    <div class="hero-buttons">
+      <a href="https://join.pump.fun/HSag/bzslon7c" target="_blank" rel="noopener noreferrer" class="btn-primary">Notify Me at Launch</a>
+      <a href="#mission" class="btn-secondary">Read the Mission</a>
+    </div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <span class="ticker-inner">
+    $BABYFOLIO &nbsp;&middot;&nbsp; ONE COIN. TWO FUTURES. &nbsp;&middot;&nbsp; 50% TO MALLORI &nbsp;&middot;&nbsp; 50% TO THE COMMUNITY &nbsp;&middot;&nbsp; LAUNCHING SOON &nbsp;&middot;&nbsp; SOLANA &nbsp;&middot;&nbsp; PUMP.FUN &nbsp;&middot;&nbsp; $BABYFOLIO &nbsp;&middot;&nbsp; ONE COIN. TWO FUTURES. &nbsp;&middot;&nbsp; 50% TO MALLORI &nbsp;&middot;&nbsp; 50% TO THE COMMUNITY &nbsp;&middot;&nbsp; LAUNCHING SOON &nbsp;&middot;&nbsp; SOLANA &nbsp;&middot;&nbsp; PUMP.FUN &nbsp;&middot;&nbsp;
+  </span>
+</div>
+
+<!-- ===== DASHBOARD ===== -->
+<div class="dashboard">
+  <div class="dashboard-grid">
+
+    <!-- BABY TRACKER CARD -->
+    <div class="dash-card" id="baby-tracker">
+      <div class="dash-card__label">// Mallori's Growth Tracker</div>
+      <div class="baby-tracker-grid">
+        <div class="baby-tracker-info">
+          <div class="baby-age-display" id="baby-age-text">
+            <span class="age-highlight" id="baby-weeks">18</span> Weeks<br>
+            <span class="age-highlight" id="baby-days">1</span> <span id="baby-days-label">Day</span>
+          </div>
+          <div class="baby-tracker-meta" id="baby-status-text">Currently in the second trimester. Mallori is about the size of a sweet potato.</div>
+          <div class="due-date-badge" id="due-date-badge">Estimated due date: August 3, 2026</div>
+          <div>
+            <div class="trimester-indicator">
+              <div class="trimester-block"><div class="trimester-fill" id="tri1-fill"></div></div>
+              <div class="trimester-block"><div class="trimester-fill" id="tri2-fill"></div></div>
+              <div class="trimester-block"><div class="trimester-fill" id="tri3-fill"></div></div>
+            </div>
+            <div class="trimester-labels">
+              <span>1st Trimester</span>
+              <span>2nd Trimester</span>
+              <span>3rd Trimester</span>
+            </div>
+          </div>
+        </div>
+        <div class="baby-progress-ring">
+          <svg viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="52"/>
+            <circle class="ring-fill" id="progress-ring" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="326.73"/>
+          </svg>
+          <div class="ring-center-text">
+            <span class="ring-pct" id="ring-pct">45%</span>
+            <span class="ring-label">of pregnancy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ORIGIN STORY CARD -->
+    <div class="dash-card dash-card--wide" id="origin-story">
+      <div class="dash-card__label">// Mallori's Story</div>
+      <div class="dash-card__title">Why we're <span>building this.</span></div>
+
+      <div class="origin-story-body">
+        <p>In November 2025, we found out we were expecting. From the very beginning, we knew the road ahead wouldn't be easy. Due to Type 1 diabetes, kidney damage, and high blood pressure, my fianc&eacute;e was classified as high-risk from day one. We followed every instruction, attended every appointment, and did everything in our power to give our baby the best possible start.</p>
+
+        <p>Weekly check-ups became our new normal. Medications, monitoring, specialist visits &mdash; we embraced it all. But at 25 weeks, everything changed. My fianc&eacute;e was admitted to the hospital with dangerously high blood pressure and severe swelling. I stayed by her side around the clock, leaving only when work demanded it.</p>
+
+        <p>The doctors began talking about early delivery. At 25 weeks, that word &mdash; <em>delivery</em> &mdash; was terrifying. We knew how small Mallori was. We knew what that meant for the NICU, for her lungs, for her future. To prepare, the doctors started a magnesium drip and steroid shots to help develop her lungs as quickly as possible.</p>
+
+        <p>Then came a moment of relief. After exhausting hours of tests and uncertainty, the doctors told us we didn't have to deliver &mdash; but we weren't going home either. We stayed in the hospital on close watch, taking it one ultrasound at a time.</p>
+
+        <div class="story-timeline">
+          <div class="story-timeline-marker"><span>25 wks</span> &mdash; Hospitalized</div>
+          <div class="story-timeline-marker"><span>27 wks</span> &mdash; Healthy weight</div>
+          <div class="story-timeline-marker"><span>29 wks</span> &mdash; Emergency delivery</div>
+        </div>
+
+        <p>By 27 weeks, Mallori had grown to a healthy weight for her age. We exhaled for the first time in weeks.</p>
+
+        <p class="story-emphasis">It didn't last.</p>
+
+        <p>At 29 weeks, blood results showed her mother's kidney function was deteriorating. Every day we waited made things worse &mdash; not just for Mallori, but for the woman carrying her. The doctors made the call: delivery within 24 hours.</p>
+
+        <p>On the night of May 24th, our daughter was born via emergency C-section.</p>
+
+        <p>Her mother came through with no complications. And Mallori? She came out strong. Bigger than anyone expected for 29 weeks. The room was filled with quiet amazement. She needed a breathing tube to help her along, but she was here &mdash; and she was fighting.</p>
+
+        <p>The very next day &mdash; Memorial Day &mdash; that tube came out. She moved to a breathing mask. One step forward, exactly when we needed it most.</p>
+
+        <p>We'll be in the NICU until August, when Mallori is finally ready to come home. Every day is a milestone. Every breath is a victory.</p>
+
+        <p class="story-highlight">This is why Babyfolio exists. Not as a project, not as a token &mdash; but as a promise. Built for her. Built for her future. Built while she fights for it in real time.</p>
+      </div>
+    </div>
+
+    <!-- AI ASSISTANT CARD -->
+    <div class="dash-card" id="ai-assistant-card">
+      <div class="dash-card__label">// AI Assistant</div>
+      <div class="dash-card__title">Babyfolio <span>AI</span></div>
+      <div class="dash-card__desc">AI-powered crypto research assistant. Ask about prices, market trends, narratives, airdrops, and more.</div>
+      <div class="ai-assistant-actions">
+        <button class="btn-primary" id="open-ai-chat" style="font-size:0.8rem; padding:0.6rem 1.5rem;">
+          Open AI Chat
+        </button>
+        <div style="display:flex; flex-wrap:wrap; gap:var(--sp-1); margin-top:var(--sp-2);">
+          <span class="ai-cap-tag">Price Data</span>
+          <span class="ai-cap-tag">Market Regime</span>
+          <span class="ai-cap-tag">Narratives</span>
+          <span class="ai-cap-tag">Airdrops</span>
+          <span class="ai-cap-tag">Coin Research</span>
+          <span class="ai-cap-tag">News</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PORTFOLIO CARD (full width) -->
+    <div class="dash-card dash-card--wide" id="wallet">
+      <div class="dash-card__label">// Mallori's Wallet Portfolio</div>
+      <div class="dash-card__title">Holdings <span>Tracker</span><span class="live-badge">Live</span></div>
+      <div class="dash-card__desc">Full transparency. Every fee collected, every purchase made — tracked on-chain. This wallet belongs to Mallori — the youngest crypto holder still yet to be born.</div>
+
+      <div class="wallet-grid">
+        <div class="wallet-card" data-coin="SOL" data-amount="1.104106">
+          <div class="coin-symbol">SOL</div>
+          <div class="coin-name">Solana</div>
+          <div class="coin-value">1.104106 SOL</div>
+          <div class="coin-price loading">Loading...</div>
+          <div class="coin-change loading">Loading...</div>
+          <div class="wallet-addr-section">
+            <p class="wallet-addr-label">Wallet Address</p>
+            <a href="https://solscan.io/account/2Ur7yRGx9cMXr2tF9GT5zcHaiSz8b4Q6RJzX9pcmgCyF" target="_blank" rel="noopener noreferrer" class="wallet-addr-link">2Ur7yRGx9...pcmgCyF →</a>
+          </div>
+        </div>
+        <div class="wallet-card" data-coin="ADA" data-amount="30.017976">
+          <div class="coin-symbol">ADA</div>
+          <div class="coin-name">Cardano</div>
+          <div class="coin-value">30.017976 ADA</div>
+          <div class="coin-price loading">Loading...</div>
+          <div class="coin-change loading">Loading...</div>
+          <div class="wallet-addr-section">
+            <p class="wallet-addr-label">Wallet Address</p>
+            <a href="https://cardanoscan.io/address/addr1q9vhlr6ml700n4hgzc6zw8yh8f0038c8merrqa6mjem8qtckna83p462hpyt0lpatlqrm95rhhq2m9ar4vqcseue7dys8dfgsv" target="_blank" rel="noopener noreferrer" class="wallet-addr-link">addr1q9vh...ue7dys8dfgsv →</a>
+          </div>
+        </div>
+        <div class="wallet-card" data-coin="BTC" data-amount="0.001504">
+          <div class="coin-symbol">BTC</div>
+          <div class="coin-name">Bitcoin</div>
+          <div class="coin-value">0.001504 BTC</div>
+          <div class="coin-price loading">Loading...</div>
+          <div class="coin-change loading">Loading...</div>
+          <div class="wallet-addr-section">
+            <p class="wallet-addr-label">Wallet Address</p>
+            <a href="https://mempool.space/address/bc1q0e4y2tn35gnq7senv56ungj2py93av2s0dgdkt" target="_blank" rel="noopener noreferrer" class="wallet-addr-link">bc1q0e4y2t...s0dgdkt →</a>
+          </div>
+        </div>
+        <div class="wallet-card" data-coin="SEI" data-amount="107.356657">
+          <div class="coin-symbol">SEI</div>
+          <div class="coin-name">Sei Network</div>
+          <div class="coin-value">107.356657 SEI</div>
+          <div class="coin-price loading">Loading...</div>
+          <div class="coin-change loading">Loading...</div>
+          <div class="wallet-addr-section">
+            <p class="wallet-addr-label">Wallet Address</p>
+            <a href="https://www.seiscan.app/pacific-1/accounts/sei1xnmkhpeeac09y2nc2txl0hav4948ptpqq52kqq" target="_blank" rel="noopener noreferrer" class="wallet-addr-link">sei1xnmkh...pqq52kqq →</a>
+          </div>
+        </div>
+        <div class="wallet-card" data-coin="SUI" data-amount="22.272607">
+          <div class="coin-symbol">SUI</div>
+          <div class="coin-name">Sui</div>
+          <div class="coin-value">22.272607 SUI</div>
+          <div class="coin-price loading">Loading...</div>
+          <div class="coin-change loading">Loading...</div>
+          <div class="wallet-addr-section">
+            <p class="wallet-addr-label">Sui Wallet Address</p>
+            <a href="https://suiscan.xyz/mainnet/account/0x62c2996c23e9701104ddc46da2863ad5c9cbe98af1814329d8a70554807c5432" target="_blank" rel="noopener noreferrer" class="wallet-addr-link">0x62c299...07c5432 →</a>
+          </div>
+        </div>
+        <div class="wallet-card" data-coin="DEGEN_SOL" data-amount="0" id="degen-sol-card">
+          <div class="coin-symbol">SOL</div>
+          <div class="coin-name">Baby Degen SOL</div>
+          <div class="coin-value">Loading...</div>
+          <div class="coin-price loading">Loading...</div>
+          <div class="coin-change loading">Loading...</div>
+          <div class="wallet-addr-section">
+            <p class="wallet-addr-label">Degen Sol Wallet</p>
+            <a href="https://solscan.io/account/DjyRQJDN6wAq4vUfEyFwVzVupfmfTZGPQ9x156WEMZ1i" target="_blank" rel="noopener noreferrer" class="wallet-addr-link">DjyRQJDN6...WEMZ1i →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="wallet-total">
+        <div>
+          <div class="wallet-total-label">Total Mallori's Portfolio Value</div>
+          <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Fully on-chain · Verify via wallet links above</div>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: flex-end;">
+          <div class="wallet-total-value">
+            <span>~$277</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wallet Goals -->
+      <div class="wallet-goals">
+        <div class="wallet-goals-title">Portfolio Goals</div>
+
+        <div class="goal-item">
+          <div class="goal-header">
+            <div>
+              <span class="goal-target">$1,000</span>
+              <span class="goal-label">Before August 3rd, 2026</span>
+            </div>
+            <span class="goal-pct">28%</span>
+          </div>
+          <div class="goal-bar"><div class="goal-bar-fill" style="width:28%;"></div></div>
+        </div>
+
+        <div class="goal-item">
+          <div class="goal-header">
+            <div>
+              <span class="goal-target">$5,000</span>
+              <span class="goal-label">Mid-term milestone</span>
+            </div>
+            <span class="goal-pct">6%</span>
+          </div>
+          <div class="goal-bar"><div class="goal-bar-fill" style="width:6%;"></div></div>
+        </div>
+
+        <div class="goal-item">
+          <div class="goal-header">
+            <div>
+              <span class="goal-target">$10,000</span>
+              <span class="goal-label">Ultimate goal</span>
+            </div>
+            <span class="goal-pct">3%</span>
+          </div>
+          <div class="goal-bar"><div class="goal-bar-fill" style="width:3%;"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAILY MARKET REPORT CARD -->
+    <div class="dash-card dash-card--wide" id="ai-hub">
+      <div class="dash-card__label">// Babyfolio AI</div>
+      <div class="dash-card__title">Research <span>Hub</span></div>
+      <div class="dash-card__desc">AI-powered crypto research for the next generation. Market signals, narrative analysis, and airdrop tracking — all in one place.</div>
+
+      <div class="ai-hub-tabs">
+        <button class="ai-hub-tab active" data-tab="report">Daily Report</button>
+        <button class="ai-hub-tab" data-tab="prices">Market Prices</button>
+        <button class="ai-hub-tab" data-tab="airdrops">Airdrop Hunter</button>
+        <button class="ai-hub-tab" data-tab="narratives">Narrative Scanner</button>
+      </div>
+
+      <!-- Market Prices Panel (live via shared hook) -->
+      <div class="ai-hub-panel" id="ai-panel-prices">
+        <div id="ai-prices-content">
+          <div class="ai-loading"><div class="ai-loading-spinner"></div></div>
+        </div>
+      </div>
+
+      <!-- Daily Report Panel -->
+      <div class="ai-hub-panel active" id="ai-panel-report">
+        <div id="ai-report-content">
+          <div class="ai-loading">
+            <div class="ai-loading-skeleton">
+              <div class="skeleton skeleton-title"></div>
+              <div class="skeleton skeleton-text" style="width:90%"></div>
+              <div class="skeleton skeleton-text" style="width:100%"></div>
+              <div class="skeleton skeleton-text" style="width:75%"></div>
+              <div style="height:var(--sp-3)"></div>
+              <div class="skeleton skeleton-text" style="width:85%"></div>
+              <div class="skeleton skeleton-text" style="width:95%"></div>
+              <div class="skeleton skeleton-text" style="width:60%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Airdrop Hunter Panel -->
+      <div class="ai-hub-panel" id="ai-panel-airdrops">
+        <div id="ai-airdrops-content">
+          <div class="ai-loading">
+            <div class="ai-loading-skeleton" style="display:grid; grid-template-columns: 1fr 1fr; gap:var(--sp-2);">
+              <div class="skeleton skeleton-block"></div>
+              <div class="skeleton skeleton-block"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Narrative Scanner Panel -->
+      <div class="ai-hub-panel" id="ai-panel-narratives">
+        <div id="ai-narratives-content">
+          <div class="ai-loading">
+            <div class="ai-loading-skeleton" style="display:grid; grid-template-columns: 1fr 1fr; gap:var(--sp-2);">
+              <div class="skeleton skeleton-block"></div>
+              <div class="skeleton skeleton-block"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ai-disclaimer-bar">Babyfolio AI provides research summaries and market signals for informational purposes only. Not financial advice.</div>
+    </div>
+
+    <!-- MISSION CARD -->
+    <div class="dash-card dash-card--wide" id="mission">
+      <div class="dash-card__label">// 01 — The Mission</div>
+      <div class="dash-card__title">Built Different.<br>For a <span>reason.</span></div>
+      <div class="dash-card__desc">Most memecoins pump and dump with no purpose. $BABYFOLIO is different — every creator fee is split 50/50 between building Mallori's generational wealth and rewarding the community that made it possible.</div>
+
+      <div class="mission-grid">
+        <div class="mission-card baby">
+          <div class="mission-pct">50%</div>
+          <h3>The Baby Wallet</h3>
+          <p>Half of all creator fees go directly into transparent, on-chain wallets for Mallori — our baby girl and the youngest crypto holder still yet to be born. The funds are invested across multiple blockchains into blue-chip cryptocurrencies and select tokens — building her generational head start before day one.</p>
+          <ul>
+            <li>Bitcoin (BTC) - Native chain</li>
+            <li>Ethereum (ETH) - ERC-20 tokens</li>
+            <li>Solana (SOL) - SPL tokens</li>
+            <li>Cardano (ADA)</li>
+            <li>Sei Network (SEI)</li>
+            <li>+ Community memecoins</li>
+            <li>All wallets public &amp; locked until adulthood</li>
+          </ul>
+        </div>
+        <div class="mission-card community">
+          <div class="mission-pct">50%</div>
+          <h3>Community &amp; Growth</h3>
+          <p>The other half goes back to the people who made this possible — you. Funds flow into marketing, community rewards, listings, and keeping this coin alive and thriving.</p>
+          <ul>
+            <li>Community giveaways &amp; rewards</li>
+            <li>Marketing &amp; visibility</li>
+            <li>Exchange listings</li>
+            <li>Ecosystem growth</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOKENOMICS CARD -->
+    <div class="dash-card" id="tokenomics">
+      <div class="dash-card__label">// 02 — Tokenomics</div>
+      <div class="dash-card__title">Simple. <span>Transparent.</span></div>
+
+      <div class="token-grid">
+        <div class="token-card">
+          <span class="t-value">1B</span>
+          <span class="t-label">Total Supply</span>
+        </div>
+        <div class="token-card">
+          <span class="t-value">0%</span>
+          <span class="t-label">Team Allocation</span>
+        </div>
+        <div class="token-card">
+          <span class="t-value">0%</span>
+          <span class="t-label">Presale</span>
+        </div>
+        <div class="token-card">
+          <span class="t-value">100%</span>
+          <span class="t-label">Fair Launch</span>
+        </div>
+      </div>
+
+      <p style="font-size:0.825rem; color:var(--text-secondary); margin-top:var(--sp-3); line-height:1.8;">Launched 100% fairly on pump.fun. No presale. No VC allocation. No team tokens. Just vibes and purpose. Creator fees from the bonding curve fund the 50/50 mission.</p>
+    </div>
+
+    <!-- ROADMAP CARD -->
+    <div class="dash-card" id="roadmap">
+      <div class="dash-card__label">// 03 — Roadmap</div>
+      <div class="dash-card__title">Milestones that<br>actually <span style="font-family:var(--font-serif);font-style:italic;">matter.</span></div>
+
+      <div class="roadmap-list">
+        <div class="roadmap-item active">
+          <div class="roadmap-phase">Phase 1 · The Heartbeat</div>
+          <div class="roadmap-title">Launch on pump.fun</div>
+          <div class="roadmap-desc">Fair launch. Baby wallet address revealed. First creator fees collected. Community forms around the mission. The seed is planted.</div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-phase">Phase 2 · First Kick</div>
+          <div class="roadmap-title">1,000 Holders + First Baby Wallet Deposit</div>
+          <div class="roadmap-desc">We hit 1,000 holders and publicly make the first blue-chip purchase into Mallori's portfolio. Proof of mission. Full transaction transparency.</div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-phase">Phase 3 · Growing Pains</div>
+          <div class="roadmap-title">CEX Listings + Community Rewards</div>
+          <div class="roadmap-desc">Push for Tier-2 exchange listings. First community reward drops. Baby portfolio milestone celebrations. Twitter raids, meme contests, holder giveaways.</div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-phase">Phase 4 · The Birth</div>
+          <div class="roadmap-title">Mallori Arrives + Portfolio Update</div>
+          <div class="roadmap-desc">When Mallori is born, we celebrate with the community. Portfolio balance revealed. Token holders who were there from day one get commemorated forever on-chain.</div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-phase">Phase 5 · Legacy</div>
+          <div class="roadmap-title">Long-Term Portfolio Lock</div>
+          <div class="roadmap-desc">Portfolio locked with a smart contract until Mallori turns 18. The most patient memecoin in history. The long game begins.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOW TO BUY CARD -->
+    <div class="dash-card dash-card--wide" id="buy">
+      <div class="dash-card__label">// 04 — How to Buy</div>
+      <div class="dash-card__title">Get in on<br>the <span>ground floor.</span></div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-title">Get a Solana Wallet</div>
+          <div class="step-desc">Download Phantom Wallet (phantom.app) or Solflare. Create your wallet and securely save your seed phrase.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-title">Fund with SOL</div>
+          <div class="step-desc">Buy SOL on Coinbase, Kraken, or Binance. Send it to your Phantom wallet address. You'll need a small amount for gas fees.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-title">Go to pump.fun</div>
+          <div class="step-desc">Visit pump.fun and search for $BABYFOLIO. Always verify the contract address on our socials before buying.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <div class="step-title">Buy &amp; Plant Your Seed</div>
+          <div class="step-desc">Connect your wallet, enter the amount, and swap. Welcome to the garden. Your purchase just contributed to Mallori's future.</div>
+        </div>
+      </div>
+
+      <div class="contract-box">
+        <div class="contract-box-label">$BABYFOLIO Contract Address</div>
+        <div class="contract-box-addr">Revealed at launch — verify on X Community before buying</div>
+        <div class="contract-box-note">Mallori's wallet is already live and funded at: <span style="color:var(--text); font-weight:600;">2Ur7yRGx9c...pcmgCyF</span></div>
+      </div>
+    </div>
+
+  </div><!-- /dashboard-grid -->
+</div><!-- /dashboard -->
+
+<!-- BABYFOLIO AI CHAT WIDGET -->
+<button id="bfai-toggle" class="bfai-toggle" aria-label="Open Babyfolio AI">
+  <svg class="bfai-chat-icon" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="10" r="1"/><circle cx="16" cy="10" r="1"/></svg>
+  <svg class="bfai-close-icon" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+</button>
+<div id="bfai-widget" class="bfai-widget">
+  <div class="bfai-header">
+    <div class="bfai-header-title">$<span>BABY</span>FOLIO <span style="font-size:0.8em;color:var(--text-secondary);">AI</span></div>
+    <div class="bfai-header-sub">RESEARCHING THE MARKETS FOR THE NEXT GENERATION</div>
+  </div>
+  <div class="bfai-messages" id="bfai-messages">
+    <div class="bfai-msg assistant">
+      <p>Welcome to Babyfolio AI. I'm here to help you research crypto markets, track narratives, and identify opportunities — all with the next generation in mind.</p>
+      <p>Ask me about trending narratives, airdrops, market signals, or any crypto topic you're curious about.</p>
+    </div>
+  </div>
+  <div class="bfai-starters" id="bfai-starters"></div>
+  <div class="bfai-input-area">
+    <textarea class="bfai-input" id="bfai-input" placeholder="Ask Babyfolio AI..." rows="1"></textarea>
+    <button class="bfai-send" id="bfai-send" aria-label="Send message">
+      <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+    </button>
+  </div>
+  <div class="bfai-disclaimer">Not financial advice. For research purposes only.</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">$<span>BABY</span>FOLIO</span>
+  <p>Solana · pump.fun · Built with love for Mallori and the next generation</p>
+  <div class="footer-links">
+    <a href="https://x.com/BabyfolioOnSol" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+    <a href="https://Twitter.com/I/communities/1951849974750208415" target="_blank" rel="noopener noreferrer">X Community</a>
+    <a href="https://t.me/Babyfoliocoin" target="_blank" rel="noopener noreferrer">Telegram</a>
+    <a href="https://pump.fun" target="_blank" rel="noopener noreferrer">pump.fun</a>
+    <a href="#wallet">Mallori's Wallets</a>
+  </div>
+  <p class="disclaimer">$BABYFOLIO is a memecoin created for entertainment purposes. Cryptocurrency investments carry significant risk. This is not financial advice. Always do your own research. The creator fees fund Mallori's personal investment portfolio — this is not a promise of returns to token holders. Only invest what you can afford to lose.</p>
+</footer>
+
+<script>
+// Baby Age Tracker
+(function() {
+  var LMP_DATE = new Date(2025, 9, 27);
+  var DUE_DATE = new Date(2026, 7, 3);
+  var TOTAL_PREGNANCY_DAYS = 280;
+  var BABY_BORN = false;
+  var BIRTH_DATE = null;
+
+  var sizeByWeek = {
+    4: 'a poppy seed', 5: 'a sesame seed', 6: 'a lentil', 7: 'a blueberry',
+    8: 'a kidney bean', 9: 'a grape', 10: 'a kumquat', 11: 'a fig',
+    12: 'a lime', 13: 'a peapod', 14: 'a lemon', 15: 'an apple',
+    16: 'an avocado', 17: 'a turnip', 18: 'a sweet potato', 19: 'a mango',
+    20: 'a banana', 21: 'a carrot', 22: 'a papaya', 23: 'a grapefruit',
+    24: 'an ear of corn', 25: 'a cauliflower', 26: 'a lettuce head',
+    27: 'a rutabaga', 28: 'an eggplant', 29: 'a butternut squash',
+    30: 'a cabbage', 31: 'a coconut', 32: 'a jicama', 33: 'a pineapple',
+    34: 'a cantaloupe', 35: 'a honeydew melon', 36: 'a head of romaine lettuce',
+    37: 'a bunch of Swiss chard', 38: 'a leek', 39: 'a mini watermelon',
+    40: 'a small pumpkin'
+  };
+
+  function getTrimester(weeks) {
+    if (weeks < 13) return 1;
+    if (weeks < 27) return 2;
+    return 3;
+  }
+
+  function updateTracker() {
+    var now = new Date();
+    now = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+    var statusText = document.getElementById('baby-status-text');
+    var dueBadge = document.getElementById('due-date-badge');
+    var ringPct = document.getElementById('ring-pct');
+    var ringCircle = document.getElementById('progress-ring');
+    var ringLabel = document.querySelector('.ring-center-text .ring-label');
+    var weeksEl = document.getElementById('baby-weeks');
+    var daysEl = document.getElementById('baby-days');
+    var daysLabel = document.getElementById('baby-days-label');
+
+    if (BABY_BORN && BIRTH_DATE) {
+      var diff = now - BIRTH_DATE;
+      var totalDays = Math.floor(diff / (1000 * 60 * 60 * 24));
+      if (totalDays < 0) totalDays = 0;
+      var years = Math.floor(totalDays / 365.25);
+      var remaining = totalDays - Math.floor(years * 365.25);
+      var months = Math.floor(remaining / 30.44);
+      var days = Math.floor(remaining - months * 30.44);
+
+      var ageDisplay = document.getElementById('baby-age-text');
+      if (years > 0) {
+        ageDisplay.innerHTML = '<span class="age-highlight">' + years + '</span> ' + (years === 1 ? 'Year' : 'Years') + '<br><span class="age-highlight">' + months + '</span> ' + (months === 1 ? 'Month' : 'Months');
+      } else if (months > 0) {
+        ageDisplay.innerHTML = '<span class="age-highlight">' + months + '</span> ' + (months === 1 ? 'Month' : 'Months') + '<br><span class="age-highlight">' + days + '</span> ' + (days === 1 ? 'Day' : 'Days');
+      } else {
+        ageDisplay.innerHTML = '<span class="age-highlight">' + totalDays + '</span> ' + (totalDays === 1 ? 'Day' : 'Days') + ' Old';
+      }
+      statusText.textContent = 'Mallori has arrived! Born on ' + BIRTH_DATE.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '.';
+      dueBadge.textContent = 'Born: ' + BIRTH_DATE.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+      ringPct.textContent = totalDays + 'd';
+      ringLabel.textContent = 'old';
+      ringCircle.style.strokeDashoffset = 0;
+      ringCircle.style.stroke = 'var(--secondary)';
+      document.querySelector('.trimester-indicator').parentElement.style.display = 'none';
+    } else {
+      var daysSinceLMP = Math.floor((now - LMP_DATE) / (1000 * 60 * 60 * 24));
+      if (daysSinceLMP < 0) daysSinceLMP = 0;
+      var weeks = Math.floor(daysSinceLMP / 7);
+      var extraDays = daysSinceLMP % 7;
+      weeksEl.textContent = weeks;
+      daysEl.textContent = extraDays;
+      daysLabel.textContent = extraDays === 1 ? 'Day' : 'Days';
+      var trimester = getTrimester(weeks);
+      var size = sizeByWeek[Math.min(weeks, 40)] || 'a miracle';
+      statusText.textContent = 'Currently in the ' + (trimester === 1 ? 'first' : trimester === 2 ? 'second' : 'third') + ' trimester. Mallori is about the size of ' + size + '.';
+      var daysUntilDue = Math.floor((DUE_DATE - now) / (1000 * 60 * 60 * 24));
+      if (daysUntilDue > 0) {
+        dueBadge.textContent = 'Estimated due date: August 3, 2026 (' + daysUntilDue + ' days to go)';
+      } else {
+        dueBadge.textContent = 'Due date has passed — any day now!';
+      }
+      var pct = Math.min(100, Math.round((daysSinceLMP / TOTAL_PREGNANCY_DAYS) * 100));
+      ringPct.textContent = pct + '%';
+      ringLabel.textContent = 'of pregnancy';
+      var circumference = 2 * Math.PI * 52;
+      var offset = circumference - (pct / 100) * circumference;
+      ringCircle.style.strokeDashoffset = offset;
+      var tri1 = document.getElementById('tri1-fill');
+      var tri2 = document.getElementById('tri2-fill');
+      var tri3 = document.getElementById('tri3-fill');
+      if (weeks >= 13) { tri1.style.width = '100%'; } else { tri1.style.width = Math.round((weeks / 13) * 100) + '%'; }
+      if (weeks >= 27) { tri2.style.width = '100%'; } else if (weeks >= 13) { tri2.style.width = Math.round(((weeks - 13) / 14) * 100) + '%'; }
+      if (weeks >= 40) { tri3.style.width = '100%'; } else if (weeks >= 27) { tri3.style.width = Math.round(((weeks - 27) / 13) * 100) + '%'; }
+    }
+  }
+  updateTracker();
+})();
+</script>
+
+<script src="/market-data-hook.js"></script>
+<script>
+(function() {
+  function formatUSD(value) {
+    if (value >= 1) return '$' + value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    if (value >= 0.01) return '$' + value.toFixed(4);
+    return '$' + value.toFixed(6);
+  }
+  function formatHoldingUSD(value) {
+    return '~$' + Math.round(value).toLocaleString('en-US') + ' USD';
+  }
+
+  var degenTokensRendered = false;
+
+  function updateWalletCards() {
+    var walletData = MarketData.getWallet();
+    var totalUSD = 0;
+
+    var degenCard = document.getElementById('degen-sol-card');
+    if (degenCard && walletData && walletData.sol != null) {
+      var solBalance = walletData.sol;
+      degenCard.setAttribute('data-amount', solBalance);
+      var valueEl = degenCard.querySelector('.coin-value');
+      if (valueEl) valueEl.textContent = solBalance.toFixed(6) + ' SOL';
+    }
+
+    document.querySelectorAll('.wallet-card').forEach(function(card) {
+      // Skip dynamically rendered degen token cards — their values are summed separately below
+      if (card.classList.contains('degen-token-card')) return;
+
+      var coin = card.getAttribute('data-coin');
+      var amount = parseFloat(card.getAttribute('data-amount'));
+      var priceEl = card.querySelector('.coin-price');
+      var changeEl = card.querySelector('.coin-change');
+      var priceCoin = coin === 'DEGEN_SOL' ? 'SOL' : coin;
+      var displayCoin = coin === 'DEGEN_SOL' ? 'SOL' : coin;
+      var data = MarketData.getCoin(priceCoin);
+      if (data && data.price != null) {
+        var unitPrice = data.price;
+        var holdingUSD = amount * unitPrice;
+        totalUSD += holdingUSD;
+        priceEl.textContent = formatUSD(unitPrice) + ' per ' + displayCoin;
+        priceEl.classList.remove('loading');
+        changeEl.textContent = formatHoldingUSD(holdingUSD);
+        changeEl.classList.remove('loading');
+        if (data.change24h != null) {
+          var changeVal = parseFloat(data.change24h).toFixed(1);
+          var arrow = data.change24h >= 0 ? '\u25B2' : '\u25BC';
+          var sign = data.change24h >= 0 ? '+' : '';
+          changeEl.textContent = formatHoldingUSD(holdingUSD) + '  ' + arrow + ' ' + sign + changeVal + '% 24h';
+          if (data.change24h < 0) {
+            changeEl.classList.add('negative');
+          } else {
+            changeEl.classList.remove('negative');
+          }
+        }
+      } else {
+        priceEl.textContent = '$\u2014 per ' + displayCoin;
+        priceEl.classList.remove('loading');
+        var fallbacks = { SOL: 103, BTC: 60, ADA: 8, SEI: 7, SUI: 50, DEGEN_SOL: 0 };
+        changeEl.textContent = '~$' + (fallbacks[coin] || 0) + ' USD';
+        changeEl.classList.remove('loading');
+        totalUSD += fallbacks[coin] || 0;
+      }
+    });
+
+    // Dynamically render token cards from the degen wallet (once only)
+    if (!degenTokensRendered && walletData && walletData.tokens && walletData.tokens.length > 0) {
+      degenTokensRendered = true;
+      var walletGrid = document.querySelector('.wallet-grid');
+      walletData.tokens.forEach(function(token) {
+        var symbol = token.symbol || token.mint.substring(0, 4) + '...';
+        var name = token.name || 'Unknown Token';
+        var amountStr = token.amount.toLocaleString('en-US', { maximumFractionDigits: 6 });
+        var shortMint = token.mint.substring(0, 8) + '...' + token.mint.substring(token.mint.length - 6);
+        var priceText = token.priceUsd != null ? formatUSD(token.priceUsd) + ' per ' + symbol : 'Price unavailable';
+        var valueText = token.valueUsd != null ? formatHoldingUSD(token.valueUsd) : '~$0 USD';
+
+        var card = document.createElement('div');
+        card.className = 'wallet-card degen-token-card';
+        card.innerHTML =
+          '<div class="coin-symbol">' + symbol + '</div>' +
+          '<div class="coin-name">' + name + '</div>' +
+          '<div class="coin-value">' + amountStr + ' ' + symbol + '</div>' +
+          '<div class="coin-price">' + priceText + '</div>' +
+          '<div class="coin-change">' + valueText + '</div>' +
+          '<div class="wallet-addr-section">' +
+            '<p class="wallet-addr-label">Token Mint</p>' +
+            '<a href="https://solscan.io/token/' + token.mint + '" target="_blank" rel="noopener noreferrer" class="wallet-addr-link">' + shortMint + ' \u2192</a>' +
+          '</div>';
+        walletGrid.appendChild(card);
+      });
+    }
+
+    // Always include degen token values in the total (even after initial render)
+    if (walletData && walletData.tokens && walletData.tokens.length > 0) {
+      walletData.tokens.forEach(function(token) {
+        if (token.valueUsd != null) totalUSD += token.valueUsd;
+      });
+    }
+
+    // Update total
+    var totalEl = document.querySelector('.wallet-total-value span');
+    if (totalEl) totalEl.textContent = '~$' + Math.round(totalUSD).toLocaleString('en-US');
+
+    // Update goal progress bars
+    var goals = [1000, 5000, 10000];
+    var goalItems = document.querySelectorAll('.goal-item');
+    goalItems.forEach(function(item, i) {
+      if (goals[i]) {
+        var pct = Math.min(100, Math.round((totalUSD / goals[i]) * 100));
+        var pctLabel = item.querySelector('.goal-pct');
+        if (pctLabel) pctLabel.textContent = pct + '%';
+        var bar = item.querySelector('.goal-bar-fill');
+        if (bar) bar.style.width = pct + '%';
+      }
+    });
+  }
+
+  // Subscribe to live market data updates (auto-refreshes every 60s)
+  MarketData.subscribe(updateWalletCards);
+  MarketData.start();
+})();
+</script>
+
+<script>
+// Mobile nav toggle
+(function() {
+  var toggle = document.getElementById('nav-menu-toggle');
+  var links = document.getElementById('nav-links');
+  if (toggle && links) {
+    toggle.addEventListener('click', function() {
+      links.classList.toggle('open');
+    });
+  }
+
+  // Open AI chat from dashboard card button
+  var openBtn = document.getElementById('open-ai-chat');
+  var chatToggle = document.getElementById('bfai-toggle');
+  if (openBtn && chatToggle) {
+    openBtn.addEventListener('click', function() {
+      chatToggle.click();
+    });
+  }
+})();
+</script>
+
+<script src="/babyfolio-ai.js"></script>
+
+</body>
+</html>
